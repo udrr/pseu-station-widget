@@ -17,7 +17,7 @@
   @font-face { 
     font-display:swap;
     font-family: 'mercy'; 
-    src: url("https://udrr.github.io/pseu-station-widget/assets/MERCY.ttf") format("truetype"); 
+    src: url("/assets/MERCY.ttf") format("truetype"); 
     }
   .tippy-box {
 	max-width:300px;
@@ -44,7 +44,7 @@
     
  
     .radio {
-      background: url('https://udrr.github.io/pseu-station-widget/assets/s-l1200.png') center no-repeat, #fff;
+      background: url('/assets/s-l1200.png') center no-repeat, #fff;
       background-size:100%;
       width: 400px;
       height: 400px;
@@ -270,7 +270,7 @@ color: var(--bg-color);
       width: 100px; 
       height: 180px;
       margin-top:20px;
-      background: url('https://udrr.github.io/pseu-station-widget/assets/lorax.webp') center no-repeat;
+      background: url('/assets/lorax.webp') center no-repeat;
       background-size: 100%;
       position:absolute;
       image-rendering: pixelated;
@@ -474,7 +474,7 @@ playback=(1 + (squishes / 89 + (Math.random() / 30)))
 function squish()   {
        if (playback < 1.70) playback=(1 + (squishes / 89 + (Math.random() / 30)));
        console.log(playback)
-       a = new Audio('https://udrr.github.io/pseu-station-widget/assets/Squish.mp3'); 
+       a = new Audio('/assets/Squish.mp3'); 
        a.preservesPitch = false;
        a.playbackRate = playback;
        a.currentTime=0;
