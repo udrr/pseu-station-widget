@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://unpkg.com/@popperjs/core@2/dist/umd/popper.min.js"></script>
+<script src="https://unpkg.com/tippy.js@6/dist/tippy-bundle.umd.js"></script>
+<script src="https://unpkg.com/@popperjs/core@2"></script>
+<script src="https://unpkg.com/tippy.js@6"></script> 
+  <title>PseuStation Embed</title>
+  <style>
+    :root {
+      --bg-color: #18182f;
+      --text-main: #ffffff;
+      --text-muted: #a1a1aa;
+      --accent: #fc8638;
+      --accent-hover: #e05822; 
+    }
+  @font-face { 
+    font-display:swap;
+    font-family: 'mercy'; 
+    src: url("https://file.garden/Z5tLc-9b0gezaMou/upload/fonts/MERCY.ttf") format("truetype"); 
+    }
+  .tippy-box {
+	max-width:300px;
+	z-index:10;
+	margin:4px 4px 7px 2px;
+	background:var(--bg-color);
+	-moz-border-radius:3px;
+	-webkit-border-radius:3px;
+	border-radius:3px;
+	font-size:12px;
+  padding: none !important;
+	line-height:16px; 
+  font-family: 'mercy';
+  text-transform: lowercase;
+  transition: transform 0s !important;
+	color:var(--text-main);
+}
+
+.tippy-box[data-placement^="top"] > .tippy-arrow::before,
+.tippy-box[data-placement^="bottom"] > .tippy-arrow::before {
+	color: var(--bg-color);
+  transition: transform 0s !important;
+}
+    
+ 
+    .radio {
+      background: url('https://file.garden/Z5tLc-9b0gezaMou/upload/archive/png/s-l1200.png') center no-repeat, #fff;
+      background-size:100%;
+      width: 400px;
+      height: 400px;
+      image-rendering: crisp-edges;
+      image-rendering: pixelated;
+      border: 10px solid black;
+      position: relative;
+    }
+    .azura-widget {
+      text-transform: lowercase;
+      display: flex;
+      position: absolute;
+      bottom:25px; 
+      left: 0;
+      height:195px;
+      border-radius:10px;
+      align-items: space-between;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--bg-color);
+      color: var(--text-main);
+      font-family: 'mercy', sans-serif;
+      padding: 14px;
+      letter-spacing: 1px;
+      width: 362px;
+      overflow:hidden;
+      scale:92%;
+    }
+::selection {
+background: var(--accent);
+color: var(--bg-color);
+}
+    .album-art {
+      width: 124px;
+      image-rendering: crisp-edges;
+      image-rendering: pixelated;
+      height: 124px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 2px dashed var(--accent);
+      padding:5px;
+    }
+
+    .track-info {
+      flex-grow: 1;
+      height:140px;
+      overflow: hidden;
+    }
+
+    .track-title {
+      font-weight: 700;
+      width:228px;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 94px;
+    }
+    #nextup {
+      opacity: 0.5;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      white-space: nowrap;
+      width: 120px;
+      font-size:16px;
+      color: var(--accent);
+      position:absolute;
+      right:88px;
+    }
+
+    #theee {
+      opacity: 0.5;
+      color: var(--text-muted);
+      position:absolute;
+      right:10px;
+      margin-top: 0px;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      white-space: nowrap;
+      width: 75px;
+    }
+
+    .track-artist {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .play-btn {
+      width: 197px;
+      height: 80px;
+      position:absolute;
+      border: none;
+      background: var(--accent);
+      color: white;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      bottom:32%;
+      left:41%;
+      align-items: center;
+      border: 2px solid var(--accent-hover);
+     border-left-color: var(--text-muted);
+     border-right-color: var(--text-muted);
+      justify-content: center;
+      transition: background 0.2s steps(3), transform 0.05s steps(2);
+      flex-shrink: 0;
+    }
+
+    .play-btn:hover {
+      border: 2px solid var(--accent);
+     border-left-color: var(--text-muted);
+     border-right-color: var(--text-muted);
+      background: var(--accent-hover);
+      transform: scale(102%)
+    }
+
+    .volume-slider {
+      width: 60px;
+      accent-color: var(--accent);
+      border: 2px solid var(--accent-hover);
+     border-left-color: var(--text-muted);
+     border-right-color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .flex {
+      display:flex;
+      gap:10px;
+      flex-direction:row;
+      align-items:center;
+    } 
+    #volume-slider { 
+      height:15px;
+      margin-left:0.4px;
+    }
+    #volume-slider {
+      -webkit-appearance: none;
+      width: 134px;
+      height: 10px;
+      background: var(--accent);
+      outline: none;
+      opacity: 0.9;
+      -webkit-transition: .2s steps(3);
+      transition: opacity .2s steps(3);
+    }
+
+    #volume-slider:hover {
+      opacity: 1;
+    }
+
+    #volume-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 10px;
+      height: 10px;
+      background: var(--text-main);
+      cursor: pointer;
+    }
+
+    #volume-slider::-moz-range-thumb {
+      width: 10px;
+      height: 10px;
+      background: var(--text-main);
+      cursor: pointer;
+    }
+
+    #linkbutton {
+     border-radius:50%;
+     height:30px;
+     position:absolute; 
+     background: var(--accent);
+     border: 2px solid var(--accent-hover); 
+     border-left-color: var(--text-muted);
+     border-right-color: var(--text-muted);
+     width:30px;right:10px;bottom:10px;
+     transition: transform 0.09s steps(2);
+    }
+    #linkbutton:hover {
+      transform: scale(103%)
+    }
+    #foot {
+      margin-top:-2.5px;font-family:;font-size:11.3px;letter-spacing:-0.4px;text-transform:uppercase;
+      display:flex;
+      gap: 15px;
+      width:102%;
+      align-items: center;
+    }
+    .azura-vbar-container {
+      width: 18px;
+      position: absolute;
+      z-index: 10;
+      right:7px;
+      top:72px;
+      height: 80px; 
+      background: var(--bg-color);
+      border: 1px dashed rgba(100,100,100,0.3); 
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end; 
+      flex-shrink: 0;
+    }
+
+    .azura-vbar-fill {
+      width: 100%;
+      height: 0%;
+      background: var(--accent);
+      border: 2px solid var(--accent-hover); 
+     border-left-color: var(--text-muted);
+     border-right-color: var(--text-muted);
+      transition: height 0.1s steps(2);
+    }
+    .plus {
+      width: 100px; 
+      height: 180px;
+      margin-top:20px;
+      background: url('https://file.garden/Z5tLc-9b0gezaMou/upload/assets/il_fullxfull.5019884659_4ps4-removebg.webp') center no-repeat;
+      background-size: 100%;
+      position:absolute;
+      image-rendering: pixelated;
+      transition: transform 0.03s ease
+    }
+    .plus:active {
+      transform-origin: bottom center;
+      transform: scaleY(98%)
+    }
+    .float {
+  position: fixed;
+  pointer-events: none;
+  user-select: none; 
+  font-family: 'Mercy';
+  color: #000;
+  font-size:9px;
+  animation: floatUpAndFade 0.4s steps(5) forwards;
+}
+
+@keyframes floatUpAndFade {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+  20% {
+    transform: translate(-50%, -80%) scale(1.4); 
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -190%) scale(1);
+  }
+}
+.head {
+  padding:10px;background:#000;width:400px;font-family:'Mercy';color:#fff;font-size:40px;text-align:center;
+}
+.head.small {
+  padding-top:0px;
+  font-size:14px;text-align:left;
+}
+  </style>
+</head>
+<body>
+  <div class="pseustation">
+   
+    <div class="head">
+      <span style="position:relative;bottom: -10px;">PSEU STATION </span>
+    <br>
+      <p style="font-size:10px;text-transform:uppercase">the station for fellow pseugulars, broadcasting in 2026!</p></div>
+<div class="radio"> 
+  <div class="plus"></div>
+  <div class="azura-widget"><div class="flex"><input type="range" id="volume-slider" class="volume-slider" min="0" max="1" step="0.05" value="1" aria-label="Volume">
+  <span>N:</span> 
+  <span id="nextup">Wait! </span>
+  <span id="theee">HEY!</span></span></div>
+     <div class="flex"><img id="album-art" class="album-art" src="null" alt="album art">
+     <div class="flex">
+  <div class="azura-vbar-container">
+      <div id="azura-vbar-fill" class="azura-vbar-fill"></div> 
+    </div>
+    <div class="track-info">
+      <div id="track-title" class="track-title">Loading...</div>
+      <div id="track-artist" class="track-artist">Please wait! :)</div>
+    </div>
+</div>
+    <audio id="audio-player" preload="none"></audio></div><button id="play-btn" class="play-btn" aria-label="Play/Pause">▶</button>
+  <p id="foot"><a href="#"><button id="linkbutton"></button></a></p>
+  
+  </div>
+</div> <div class="head small"><span id="squish">0</span></div>
+</div>
+  <script>
+     filler = document.getElementById('azura-vbar-fill');
+     the = document.getElementById('squish');
+     currentElapsed = 0;
+     currentDuration = 0;
+     api = `https://pseustation.playit.plus/api/nowplaying/pseu_station`;
+     stream = `https://pseustation.playit.plus/listen/pseu_station/radio.mp3`;
+     foo = document.getElementById('foot');
+     n = document.getElementById('nextup');
+     l = document.getElementById('theee');
+     foo.innerHTML=`pseu station--first broadcasted in 2026 <a href="#"><button id="linkbutton"></button></a>`
+     audio = document.getElementById('audio-player');
+     playBtn = document.getElementById('play-btn');
+     volumeSlider = document.getElementById('volume-slider');
+     titleEl = document.getElementById('track-title');
+     artistEl = document.getElementById('track-artist');
+     artEl = document.getElementById('album-art');
+
+     isPlaying = false;
+
+    playBtn.addEventListener('click', () => {
+      if (!isPlaying) {
+        foo.innerHTML=`fetching...--first broadcasted in 2026 <a href="#"><button id="linkbutton"></button></a>`
+        audio.src = `${stream}?t=${Date.now()}`;
+        audio.play().then(() => {
+          isPlaying = true;
+          playBtn.textContent = '❚❚';
+          setTimeout(()=>{foo.innerHTML=`pseu station--first broadcasted in 2026 <a href="#"><button id="linkbutton"></button></a>`}, 500);
+        }).catch(err => console.error('Playback failed:', err));
+      } else {
+        audio.pause();
+        audio.src = '';
+        isPlaying = false;
+        playBtn.textContent = '▶';
+      }
+    });
+
+    volumeSlider.addEventListener('input', (e) => {
+      audio.volume = e.target.value;
+    });
+
+    async function fetcher() {
+      
+      try { 
+        
+        const response = await fetch(api);
+        if (!response.ok) throw new Error('Network response was not ok');
+        const data = await response.json();
+        const song = data.now_playing.song;
+        const nextup = data.playing_next.song;
+        foo.innerHTML=`pseu station--first broadcasted in 2026 <a href="#"><button id="linkbutton"></button></a>`
+        n.textContent = nextup.title || 'unknown title';
+        l.textContent = nextup.artist || 'unknown title';
+        n.title = nextup.title || 'unknown title';
+        l.title = nextup.artist || 'unknown title';
+        titleEl.textContent = song.title || 'unknown title';
+        artistEl.textContent = song.artist || 'unknown artist';
+        artistEl.title = song.artist || 'unknown artist';
+        titleEl.title = song.title || 'unknown title';
+        currentElapsed = data.now_playing.elapsed;
+        currentDuration = data.now_playing.duration;
+        document.querySelectorAll('[data-tippy-root]').forEach((popper) => {
+        if (popper._tippy) popper._tippy.destroy();
+        }); // remove previous instances so they dont like stack up and stuff :/ part 2
+        addTippy(); // add automatically
+        if (song.art) {
+          artEl.src = song.art;
+        }
+      } catch (error) { 
+        console.error('error! wah', error);
+      }
+    }
+    function renderProgress() {
+        const percentage = Math.min((currentElapsed / currentDuration) * 100, 100);
+      filler.style.height = `${percentage}%`;
+      }
+setInterval(() => {
+      if (currentElapsed < currentDuration) {
+        currentElapsed++;
+        renderProgress();
+      }
+    }, 1000); 
+    fetcher();
+    setInterval(fetcher, 7000);
+    addTippy()
+    // tippy
+    function addTippy() {
+      document.querySelectorAll('[data-tippy-root]').forEach((popper) => {
+        if (popper._tippy) popper._tippy.destroy();
+        }); // remove previous instances so they dont like stack up and stuff :/
+      tea = tippy("[title]", {
+	content(reference) {
+		const title = reference.getAttribute("title");
+		reference.removeAttribute("title");
+		return title;
+	},
+	followCursor: false,
+  allowHTML: true,
+	interactive: false,
+	maxWidth: 150,
+  delay: 10,
+});
+    }
+
+    // suiwhsy
+    
+squishes=0;
+lorax=document.querySelector('.plus');
+lorax.addEventListener('click', (event) => {
+  
+  s(event.clientX, event.clientY, `+${squishes}`);
+  squish(); 
+  squishes++;
+  the.textContent = squishes;});
+
+function s(x, y, text) {
+  const el = document.createElement('div');
+  el.className = 'float';
+  el.textContent = text;
+  const random = (Math.random() - 0.1) * 30;
+  
+  el.style.left = `${x + random}px`;
+  el.style.top = `${y}px`;
+
+  document.body.appendChild(el);
+  el.addEventListener('animationend', () => {
+    el.remove();
+  });
+}
+playback=(1 + (squishes / 89 + (Math.random() / 30)))
+function squish()   {
+       if (playback < 1.70) playback=(1 + (squishes / 89 + (Math.random() / 30)));
+       console.log(playback)
+       a = new Audio('https://ne0nbandit.github.io/assets/sound/Squish.mp3'); 
+       a.preservesPitch = false;
+       a.playbackRate = playback;
+       a.currentTime=0;
+       a.volume=0.8;
+       // update the squisher 
+       
+       a.play(); 
+       }
+
+  </script>
+
+</body>
+</html>
