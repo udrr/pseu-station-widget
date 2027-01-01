@@ -3,8 +3,6 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <script src="https://unpkg.com/@popperjs/core@2/dist/umd/popper.min.js"></script>
-<script src="https://unpkg.com/tippy.js@6/dist/tippy-bundle.umd.js"></script>
 <script src="https://unpkg.com/@popperjs/core@2"></script>
 <script src="https://unpkg.com/tippy.js@6"></script> 
   <title>PseuStation Embed</title>
@@ -19,7 +17,7 @@
   @font-face { 
     font-display:swap;
     font-family: 'mercy'; 
-    src: url("https://file.garden/Z5tLc-9b0gezaMou/upload/fonts/MERCY.ttf") format("truetype"); 
+    src: url("https://udrr.github.io/pseu-station-widget/assets/MERCY.ttf") format("truetype"); 
     }
   .tippy-box {
 	max-width:300px;
@@ -46,7 +44,7 @@
     
  
     .radio {
-      background: url('https://file.garden/Z5tLc-9b0gezaMou/upload/archive/png/s-l1200.png') center no-repeat, #fff;
+      background: url('https://udrr.github.io/pseu-station-widget/assets/s-l1200.png') center no-repeat, #fff;
       background-size:100%;
       width: 400px;
       height: 400px;
@@ -272,7 +270,7 @@ color: var(--bg-color);
       width: 100px; 
       height: 180px;
       margin-top:20px;
-      background: url('https://file.garden/Z5tLc-9b0gezaMou/upload/assets/il_fullxfull.5019884659_4ps4-removebg.webp') center no-repeat;
+      background: url('https://udrr.github.io/pseu-station-widget/assets/lorax.webp') center no-repeat;
       background-size: 100%;
       position:absolute;
       image-rendering: pixelated;
@@ -476,7 +474,7 @@ playback=(1 + (squishes / 89 + (Math.random() / 30)))
 function squish()   {
        if (playback < 1.70) playback=(1 + (squishes / 89 + (Math.random() / 30)));
        console.log(playback)
-       a = new Audio('https://ne0nbandit.github.io/assets/sound/Squish.mp3'); 
+       a = new Audio('https://udrr.github.io/pseu-station-widget/assets/Squish.mp3'); 
        a.preservesPitch = false;
        a.playbackRate = playback;
        a.currentTime=0;
